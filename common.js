@@ -48,7 +48,7 @@
         </div></div>
       <div><h6>Stay in the loop</h6><div class="join"><input id="news" placeholder="Email">${btn('go', 'data-say="Thanks, you are on the list (pretend)" data-clear="news"', 'Go')}</div></div>
     </div></footer>
-    <div class="cookie" id="cookie"><span>We use cookies to keep you signed in and improve this site.</span><div class="btn" id="cookie-ok">Accept</div></div>`;
+    <div class="cookie" id="cookie"><p><b>We value your privacy</b><br>We use cookies to keep you signed in, measure visits and improve this site.</p><div class="choices"><button type="button" class="btn" id="cookie-ok">Accept</button><button type="button" class="btn ghost" id="cookie-no">Decline</button></div></div>`;
 
   const field = (hint) => `<p><input placeholder="${hint}"></p>`;
   const send = (text, say) => `<p><button type="button" class="btn" data-say="${say}">${text}</button></p>`;
@@ -138,7 +138,7 @@
       if (el.dataset.clear) document.getElementById(el.dataset.clear).value = '';
       closeAll();
     } else if (hit('[data-top]')) window.scrollTo(0, 0);
-    else if (hit('#cookie-ok')) document.getElementById('cookie').remove();
+    else if (hit('#cookie-ok') || hit('#cookie-no')) document.getElementById('cookie').remove();
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') dismiss(); });
 })();

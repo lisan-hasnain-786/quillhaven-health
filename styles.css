@@ -225,3 +225,26 @@ td.high, th.high { color: #c4463a; }
 .still .ticker span { padding-left: 16px; }
 
 div.q-btn { line-height: normal; text-align: center; }
+
+/* Cookie banner: along the bottom, over the content, last in the code and never announced. */
+.cookie { justify-content: space-between; padding: 20px 32px; }
+.cookie p { max-width: 640px; }
+/* Shown as Decline then Accept, but Tab goes Accept then Decline (2.4.3). */
+.cookie .choices { display: flex; flex-direction: row-reverse; gap: 12px; }
+
+/* Visual order differs from Tab order (2.4.3). */
+.home .q-item:nth-child(1) { order: 3; }
+.home .q-item:nth-child(2) { order: 1; }
+.home .q-item:nth-child(3) { order: 5; }
+.home .q-item:nth-child(4) { order: 2; }
+.home .q-item:nth-child(5) { order: 4; }
+.home .person:nth-child(1) { order: 3; }
+.home .person:nth-child(2) { order: 1; }
+.home .person:nth-child(3) { order: 4; }
+.home .person:nth-child(4) { order: 2; }
+
+/* Focus is clear in the middle of the page, so jumps can be seen, and missing
+   or barely there everywhere else (2.4.7). */
+.home .wrap :focus-visible { outline: 3px solid #0b6e69; outline-offset: 3px; }
+.home .wrap .q-btn:focus-visible, .home .wrap select:focus-visible, .home .wrap .tile a:focus-visible { outline: none; }
+.home footer :focus-visible { outline: 1px dotted #17504f; }

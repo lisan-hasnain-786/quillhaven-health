@@ -95,6 +95,13 @@ Open `index.html` in a browser. There is nothing to install.
 - **2.3.3 Animation from Interactions (level AAA):** cards slide up as you scroll, and the system "reduce motion" setting is ignored everywhere.
 - **2.3.1 Three Flashes:** this one passes on purpose. Nothing flashes more than three times a second.
 
+## Focus order and visibility on the home page
+
+- **2.4.3 Focus Order:** the five quick actions and the four clinician cards are shown in a different order from the Tab order, so the focus ring jumps around.
+- **2.4.3 Focus Order:** the cookie banner is last in the code and never announced. Tab goes to Accept, then Decline, although Decline is shown first.
+- **2.4.11 Focus Not Obscured:** the cookie banner covers focused items near the bottom of the window.
+- **2.4.7 Focus Visible:** there is a clear ring in the middle of the page, but none on the header menus, quick actions, "Learn more" links or cookie buttons, and only a very faint one in the footer.
+
 ## Focus problems
 
 Start here for a keyboard demo. Press Tab on the home page.
@@ -128,9 +135,8 @@ Start here for a keyboard demo. Press Tab on the home page.
 
 - **2.4.2 Page Titled:** every page and step is just "Portal".
 - **2.4.1 Bypass Blocks:** there is no main landmark, and the skip link does not move focus.
-- **2.4.7 Focus Visible:** no focus outline.
+- **2.4.7 Focus Visible:** no focus outline on the other pages.
 - **1.1.1 Non-text Content:** logo, portraits and pictures have no text alternative.
-- **2.4.3 Focus Order:** the cookie bar covers the page but sits near the end of the reading order.
 
 ## Other pages
 
