@@ -24,7 +24,7 @@ Open `index.html` in a browser. There is nothing to install.
 
 ## Presenter tools
 
-- Safety switch: open `index.html?motion=off` to stop the home page motion, for example if someone watching is sensitive to it.
+- Animation is switched off. Status messages and numbers still change silently.
 - The "Fill this step with sample details" button at the top fills the current step. On the review step you still draw the signature.
 - Add `?step=3` to the address to start partway. 1 is provider, 2 is time, 3 is details, 4 is health, 5 is review.
 - Add `?hold=60` to shorten the held-time limit to 60 seconds. The warning then appears with 30 seconds left. The default is 5 minutes with a 60 second warning.
@@ -39,7 +39,6 @@ Open `index.html` in a browser. There is nothing to install.
 
 ### Carousel
 
-- **2.2.2 Pause, Stop, Hide:** slides change every 6 seconds with no pause control.
 - **1.4.5 Images of Text and 1.1.1 Non-text Content:** flu shot times, late opening and holiday closure exist only inside pictures.
 - **4.1.2 Name, Role, Value:** previous, next and the three dots are each just "button".
 - **2.4.4 Link Purpose:** each slide link is an unnamed arrow.
@@ -88,12 +87,6 @@ Open `index.html` in a browser. There is nothing to install.
 - **1.4.1 Use of Color:** wait times turn green, amber or red to mean how busy a clinic is.
 - **1.4.1 Use of Color:** a green or red ring round a clinician photo means open or waitlist.
 - **1.4.1 Use of Color:** the "see what we treat" link looks exactly like the text around it.
-
-### Animation
-
-- **2.2.2 Pause, Stop, Hide:** the ticker, headline word, pulsing button, bobbing picture, heartbeat line, breathing status dots and carousel never stop and have no pause control.
-- **2.3.3 Animation from Interactions (level AAA):** cards slide up as you scroll, and the system "reduce motion" setting is ignored everywhere.
-- **2.3.1 Three Flashes:** this one passes on purpose. Nothing flashes more than three times a second.
 
 ## Header and footer, every page
 
