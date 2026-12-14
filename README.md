@@ -24,6 +24,7 @@ Open `index.html` in a browser. There is nothing to install.
 
 ## Presenter tools
 
+- Safety switch: open `index.html?motion=off` to stop the home page motion, for example if someone watching is sensitive to it.
 - The "Fill this step with sample details" button at the top fills the current step. On the review step you still draw the signature.
 - Add `?step=3` to the address to start partway. 1 is provider, 2 is time, 3 is details, 4 is health, 5 is review.
 - Add `?hold=60` to shorten the held-time limit to 60 seconds. The warning then appears with 30 seconds left. The default is 5 minutes with a 60 second warning.
@@ -73,6 +74,26 @@ Open `index.html` in a browser. There is nothing to install.
 - **2.1.1 Keyboard and 4.1.2:** symptom choices and common questions cannot be reached with Tab.
 - **3.3.2 Labels or Instructions:** the insurer list has no label.
 - **1.4.1 Use of Color:** the chosen symptom is shown by colour only.
+
+### Color contrast
+
+- **1.4.3 Contrast (Minimum):** the flu shot banner is white and cream text on amber.
+- **1.4.3 Contrast (Minimum):** header links, the ticker, the hero text, quick action labels, service descriptions and clinician specialties are pale.
+- **1.4.3 Contrast (Minimum), every page:** footer text and links are dim on dark teal.
+- **1.4.11 Non-text Contrast:** header icons, quick action icons, card and field borders and symptom choices are barely visible.
+
+### Meaning shown by color alone
+
+- **1.4.1 Use of Color:** clinic status is only a green, amber or red dot.
+- **1.4.1 Use of Color:** wait times turn green, amber or red to mean how busy a clinic is.
+- **1.4.1 Use of Color:** a green or red ring round a clinician photo means open or waitlist.
+- **1.4.1 Use of Color:** the "see what we treat" link looks exactly like the text around it.
+
+### Animation
+
+- **2.2.2 Pause, Stop, Hide:** the ticker, headline word, pulsing button, bobbing picture, heartbeat line, breathing status dots and carousel never stop and have no pause control.
+- **2.3.3 Animation from Interactions (level AAA):** cards slide up as you scroll, and the system "reduce motion" setting is ignored everywhere.
+- **2.3.1 Three Flashes:** this one passes on purpose. Nothing flashes more than three times a second.
 
 ## Header and footer, every page
 

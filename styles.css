@@ -165,3 +165,52 @@ table.flip { border-collapse: separate; border-spacing: 0; }
   .doc { grid-template-columns: 56px 1fr; }
   .doc img { width: 56px; height: 56px; }
 }
+
+/* ---------- deliberate contrast, color-only and motion failures, mostly on the home page ----------
+   There is no prefers-reduced-motion support and no pause control, on purpose. Nothing flashes
+   more than about once a second. */
+footer a, footer p { color: #5f8583; }                 /* 1.4.3 */
+.home .nav a { color: #a9bcbc; }                       /* 1.4.3 */
+.home .nav .ib { color: #c2d1d1; }                     /* 1.4.11 */
+.home .pale, .home .q-item div, .home .person .hint, .home .tile p { color: #9aaeae; }
+.home .hero p b { color: #5fc4ba; }
+.home .hidden-link { color: inherit; text-decoration: none; } /* 1.4.1: a link that looks like text */
+.home .q-btn, .home .card, .home .tile, .home .person, .home select { border-color: #e6eeed; }
+.home .q-btn svg, .home .tile a, .home .faq span { color: #8fc9c3; stroke: #8fc9c3; }
+.home .opt { border-color: #e6eeed; color: #8ea3a3; }
+.home .opt.on { color: #fff; }
+
+.promo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; background: #f2b84b; color: #fff; border-radius: 14px; padding: 16px 22px; margin-top: 8px; font-size: 14px; }
+.promo b { font-size: 19px; }
+.promo a { margin-left: auto; color: #fde7b4; font-weight: 600; }
+
+.status { display: flex; flex-wrap: wrap; gap: 22px; font-size: 13.5px; }
+.status .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 7px; animation: breathe 1.6s ease-in-out infinite; }
+.dot.g { background: #2e9b57; }
+.dot.a { background: #e09b1a; }
+.dot.r { background: #c4463a; }
+.person img.ring { box-sizing: content-box; border: 4px solid #2e9b57; }
+.person img.ring.r { border-color: #c4463a; }
+td.low, th.low { color: #2e9b57; }
+td.mid, th.mid { color: #c98a10; }
+td.high, th.high { color: #c4463a; }
+
+.ticker { overflow: hidden; white-space: nowrap; background: #d5e9e6; color: #6f9995; border-radius: 10px; padding: 6px 0; margin-bottom: 10px; font-size: 13px; }
+.ticker span { display: inline-block; padding-left: 100%; animation: marquee 30s linear infinite; }
+@keyframes marquee { to { transform: translateX(-100%); } }
+.pulse { animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.08); box-shadow: 0 0 0 12px rgba(11,110,105,.14); } }
+.float { animation: float 4s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-16px) rotate(1.5deg); } }
+@keyframes breathe { 50% { transform: scale(1.45); } }
+.beat { display: block; margin-top: 10px; }
+.beat path { fill: none; stroke: #9fd3cd; stroke-width: 2; stroke-dasharray: 30 70; animation: beat 3s linear infinite; }
+@keyframes beat { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+#word { display: inline-block; animation: drop 2.4s ease infinite; }
+@keyframes drop { from { opacity: 0; transform: translateY(-14px); } 18%, 100% { opacity: 1; transform: none; } }
+.reveal { opacity: 0; transform: translateY(60px) scale(.96); transition: opacity .8s ease, transform .8s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* Presenter's safety switch: index.html?motion=off */
+.still *, .still *::before { animation: none !important; transition: none !important; }
+.still .ticker span { padding-left: 16px; }

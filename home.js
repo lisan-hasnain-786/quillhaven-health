@@ -9,7 +9,36 @@ function show(n) {
   $('track').style.transform = `translateX(${-100 * at}%)`;
   [...$('dots').children].forEach((d, i) => d.classList.toggle('on', i === at));
 }
-setInterval(() => show(at + 1), 6000);
+// No reduced-motion check anywhere; ?motion=off is only for the presenter.
+const still = new URLSearchParams(location.search).get('motion') === 'off';
+document.documentElement.classList.toggle('still', still);
+if (!still) {
+  setInterval(() => show(at + 1), 6000);
+
+  // Headline word swaps itself, with no pause.
+  const words = ['week', 'family', 'budget', 'schedule'];
+  let w = 0;
+  setInterval(() => { $('word').textContent = words[++w % words.length]; }, 2400);
+
+  // Cards slide up into view as you scroll.
+  const seen = new IntersectionObserver((list) => list.forEach((x) => {
+    if (x.isIntersecting) x.target.classList.add('in');
+  }), { threshold: 0.15 });
+  document.querySelectorAll('.card, .tile, .person, .q-item').forEach((el) => {
+    el.classList.add('reveal');
+    seen.observe(el);
+  });
+}
+
+// Wait times are coloured by how busy they are, with nothing else to say so.
+function colour() {
+  [1, 2, 3].forEach((i) => {
+    const cell = $(`w${i}`);
+    const mins = parseInt(cell.textContent, 10);
+    cell.className = mins < 15 ? 'low' : mins < 30 ? 'mid' : 'high';
+  });
+}
+colour();
 
 // News bar, counters and the wait-time table rewrite themselves.
 const news = ['Flu shots are walk-in this week.', 'North Ridge parking lot closes at 3pm today.', 'Phone lines are busy. Expect a 20 minute hold.', 'Masks are optional in all clinics.'];
@@ -22,6 +51,7 @@ setInterval(() => {
     $(`w${i}`).textContent = `${rand(5, 45)} min`;
     $(`n${i}`).textContent = rand(0, 9);
   });
+  colour();
 }, 8000);
 
 $('plan').onchange = (e) => {
