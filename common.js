@@ -17,33 +17,35 @@
   };
   window.qhIcon = (name, size) => icon(PATHS[name], size);
 
-  // A real button with no name: a screen reader only says "button".
-  const btn = (name, attrs) => `<button type="button" class="ib" ${attrs}>${qhIcon(name)}</button>`;
+  // Without a label a screen reader only says "button". Some labels are wrong on purpose.
+  const btn = (name, attrs, label) => `<button type="button" class="ib" ${label ? `aria-label="${label}"` : ''} ${attrs}>${qhIcon(name)}</button>`;
 
   const header = `<div class="top"><div class="bar">
       <a href="index.html"><img src="img/qh-mark.svg" width="236" height="40"></a>
       <div class="nav">
         <a href="services.html">Services</a><a href="providers.html">Providers</a><a href="locations.html">Locations</a><a href="book.html">Book</a>
-        ${btn('search', 'data-modal="search"')}${btn('bell', 'data-modal="notices"')}${btn('globe', 'data-modal="language"')}${btn('user', 'data-modal="account"')}${btn('menu', 'data-modal="menu"')}
+        ${btn('search', 'data-modal="search"')}${btn('bell', 'data-modal="notices"', 'Button 2')}${btn('globe', 'data-modal="language"', 'Click here')}${btn('user', 'data-modal="account"', 'Search')}${btn('menu', 'data-modal="menu"')}
       </div>
     </div></div>`;
 
   const footer = `<footer><div class="foot">
       <div><h2>Quillhaven Health</h2><p>Invented for demonstration. Not a real healthcare provider.<br>14 Harbor Street, Quillhaven. (555) 010-0142.</p>
-        <div class="icons">${btn('phone', 'data-modal="call"')}${btn('mail', 'data-modal="messages"')}${btn('share', 'data-say="Link copied"')}${btn('up', 'data-top')}</div></div>
-      <div><h5>More</h5><p><a href="services.html">Read more</a><br><a href="providers.html">Read more</a><br><a href="locations.html">Read more</a></p>
+        <div class="icons">${btn('phone', 'data-modal="call"', 'Call us')}${btn('mail', 'data-modal="messages"', 'Email')}${btn('share', 'data-say="Link copied"')}${btn('up', 'data-top', 'Back to top')}</div></div>
+      <div><h5>More</h5><p><a href="services.html" tabindex="2">Read more</a><br><a href="providers.html">Read more</a><br><a href="locations.html">Read more</a></p>
         <div class="icons">
           <a href="services.html?social=1">${icon('M4 5h16v11H11l-5 4v-4H4z')}</a>
           <a href="providers.html?social=2">${icon('M5 5h14v14H5zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z')}</a>
           <a href="locations.html?social=3">${icon('M9 7l8 5-8 5z')}</a>
         </div></div>
-      <div><h6>Stay in the loop</h6><div class="join"><input id="news" placeholder="Email">${btn('go', 'data-say="Thanks, you are on the list (pretend)" data-clear="news"')}</div></div>
+      <div><h6>Stay in the loop</h6><div class="join"><input id="news" placeholder="Email">${btn('go', 'data-say="Thanks, you are on the list (pretend)" data-clear="news"', 'Go')}</div></div>
     </div></footer>
     <div class="cookie" id="cookie"><span>We use cookies to keep you signed in and improve this site.</span><div class="btn" id="cookie-ok">Accept</div></div>`;
 
   const field = (hint) => `<p><input placeholder="${hint}"></p>`;
   const send = (text, say) => `<p><button type="button" class="btn" data-say="${say}">${text}</button></p>`;
   const MODALS = {
+    survey: ['Quick question', field('How was your visit today?') + send('Send', 'Thank you (pretend)')],
+    book: ['Book an appointment', '<p>Visits are available at Harbor Street, North Ridge and by video.</p><p><a href="book.html">Continue</a></p>'],
     search: ['Search', field('Search Quillhaven') + send('Search', 'No results found')],
     notices: ['Notifications', '<p>Flu shots are walk-in this week.</p><p>Your statement is ready.</p>'],
     language: ['Language', send('Español', 'Language preference noted (pretend)') + send('Tiếng Việt', 'Language preference noted (pretend)')],
@@ -59,12 +61,38 @@
 
   const strip = document.querySelector('.demo-strip');
   strip.insertAdjacentHTML('afterend', header);
+  // Hidden off screen but still in the Tab order: focus seems to vanish.
+  document.querySelector('.top').insertAdjacentHTML('afterend', '<div class="drawer"><a href="index.html">Home</a><a href="services.html">Services</a><a href="providers.html">Providers</a><a href="locations.html">Locations</a></div>');
   document.body.insertAdjacentHTML('beforeend', footer);
   // Pop-ups sit at the very end of the page, have no dialog role and never take focus.
   document.body.insertAdjacentHTML('beforeend', Object.entries(MODALS).map(([id, [title, body]]) =>
-    `<div class="modal" id="m-${id}" hidden><div class="box"><button type="button" class="x" data-close><span aria-hidden="true">×</span></button><div class="sub">${title}</div>${body}</div></div>`).join(''));
+    `<div class="modal" id="m-${id}" hidden><div class="box"><button type="button" class="x" data-close aria-label="X"><span aria-hidden="true">×</span></button><div class="sub">${title}</div>${body}</div></div>`).join(''));
 
+  const skip = document.querySelector('.skip');
+  // Sends keyboard focus back to the very top of the page.
+  window.qhLoseFocus = () => skip.focus({ preventScroll: false });
   const closeAll = () => document.querySelectorAll('.modal').forEach((m) => { m.hidden = true; });
+  const dismiss = () => {
+    if (!document.querySelector('.modal:not([hidden])')) return;
+    closeAll();
+    qhLoseFocus();
+  };
+
+  // The page moves to the content, but focus stays on the skip link.
+  skip.addEventListener('click', (e) => {
+    e.preventDefault();
+    let target = document.getElementById('content');
+    if (!target.offsetHeight) target = document.querySelector('.wrap');
+    target.scrollIntoView({ block: 'start' });
+    target.classList.add('landed');
+    setTimeout(() => target.classList.remove('landed'), 2500);
+    skip.focus({ preventScroll: true });
+  });
+
+  // The footer email box holds on to Tab. Shift+Tab still gets out.
+  document.addEventListener('keydown', (e) => {
+    if (e.target.id === 'news' && e.key === 'Tab' && !e.shiftKey) e.preventDefault();
+  });
 
   // Status messages appear and vanish without a live region.
   let timer;
@@ -85,8 +113,8 @@
   document.addEventListener('click', (e) => {
     const hit = (s) => e.target.closest(s);
     let el;
-    if ((el = hit('[data-modal]'))) { closeAll(); document.getElementById(`m-${el.dataset.modal}`).hidden = false; }
-    else if (hit('[data-close]') || e.target.classList.contains('modal')) closeAll();
+    if ((el = hit('[data-modal]'))) { e.preventDefault(); closeAll(); document.getElementById(`m-${el.dataset.modal}`).hidden = false; }
+    else if (hit('[data-close]') || e.target.classList.contains('modal')) dismiss();
     else if ((el = hit('[data-say]'))) {
       qhSay(el.dataset.say);
       if (el.dataset.clear) document.getElementById(el.dataset.clear).value = '';
@@ -94,5 +122,5 @@
     } else if (hit('[data-top]')) window.scrollTo(0, 0);
     else if (hit('#cookie-ok')) document.getElementById('cookie').remove();
   });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') dismiss(); });
 })();

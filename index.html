@@ -8,31 +8,30 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body class="home">
-<a class="skip" href="#content">Skip to content</a>
+<a class="skip" href="#content" tabindex="1">Skip to content</a>
 <div class="demo-strip"><span>Invented demo. Quillhaven Health is not a real healthcare provider. Do not enter real information.</span></div>
 <div class="wrap">
-<div id="content"></div>
 <div class="ticker"><span>Flu shots walk-in all week &nbsp; • &nbsp; New evening hours at North Ridge &nbsp; • &nbsp; Video visits from $10 with insurance &nbsp; • &nbsp; Ask us about the patient portal</span></div>
 <div class="news" id="news-bar">Masks are optional in all clinics.</div>
 <div class="carousel">
   <div class="track" id="track"><div class="slide"><img src="img/slide-01.svg"><a href="services.html?id=1"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div class="slide"><img src="img/slide-02.svg"><a href="locations.html?id=2"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div class="slide"><img src="img/slide-03.svg"><a href="locations.html?id=3"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
-  <button type="button" class="arrow l" data-slide="-1"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <button type="button" class="arrow r" data-slide="1"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button>
-  <div class="dots" id="dots"><button type="button" data-dot="0" class="on"></button><button type="button" data-dot="1"></button><button type="button" data-dot="2"></button></div>
+  <button type="button" class="arrow l" aria-label="Previous" data-slide="-1"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="arrow r" aria-label="Next" data-slide="1"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="dots" id="dots"><div data-dot="0" class="on"></div><div data-dot="1"></div><div data-dot="2"></div></div>
 </div>
-<div class="hero">
+<div class="hero" id="content">
   <div>
     <h1 class="title">Care that fits around your <span id="word">week</span></h1>
     <p class="pale">Book an in-person or video visit with a Quillhaven clinician. New patients welcome, and you can <a class="hidden-link" href="services.html">see what we treat</a> first.</p>
-    <p style="margin:18px 0"><a class="btn pulse" href="book.html">Book an appointment</a></p>
+    <p style="margin:18px 0"><a class="btn pulse" href="book.html" data-modal="book">Book an appointment</a></p>
     <p>Appointments open today: <b id="open">7</b></p>
     <p>Urgent care wait right now: <b id="wait">25 minutes</b></p>
   </div>
-  <img class="float" src="img/hero.svg" width="420" height="300">
+  <img class="float" src="img/hero.svg" alt="hero-final-v2.png" width="420" height="300">
 </div>
 <svg class="beat" aria-hidden="true" viewBox="0 0 1040 60" preserveAspectRatio="none" width="100%" height="60"><path pathLength="100" d="M0 30H180l18-18 22 36 20-44 18 26h220l18-18 22 36 20-44 18 26h200l18-18 22 36 20-44 18 26h206"/></svg>
-<div class="promo"><b>Book your flu shot today</b><span>Walk in, no appointment. Most plans cover it at no cost.</span><a href="locations.html?flu=1">Find a clinic</a></div>
-<div class="quick"><div class="q-item"><button type="button" class="q-btn" data-modal="refill"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M8 3h8v4H8zM7 7h10v14H7zM12 11v6M9 14h6"/></svg></button><div>Refill</div></div><div class="q-item"><button type="button" class="q-btn" data-modal="results"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M9 3v7l-5 9a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-5-9V3M8 3h8"/></svg></button><div>Results</div></div><div class="q-item"><button type="button" class="q-btn" data-modal="bill"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M3 6h18v12H3zM3 10h18"/></svg></button><div>Pay a bill</div></div><div class="q-item"><button type="button" class="q-btn" data-modal="messages"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg></button><div>Message</div></div><div class="q-item"><button type="button" class="q-btn" data-modal="call"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M6 3h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4c-9 2-17-6-15-15z"/></svg></button><div>Call</div></div></div>
+<div class="promo"><b>Book your flu shot today</b><span>Walk in, no appointment. Most plans cover it at no cost.</span><a href="locations.html?flu=1" target="_blank">Click here</a></div>
+<div class="quick"><div class="q-item"><button type="button" class="q-btn" aria-label="Submit" data-modal="refill"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M8 3h8v4H8zM7 7h10v14H7zM12 11v6M9 14h6"/></svg></button><div>Refill</div></div><div class="q-item"><button type="button" class="q-btn" aria-label="Results" data-modal="results"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M9 3v7l-5 9a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-5-9V3M8 3h8"/></svg></button><div>Results</div></div><div class="q-item"><button type="button" class="q-btn" data-modal="bill"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M3 6h18v12H3zM3 10h18"/></svg></button><div>Pay a bill</div></div><div class="q-item"><button type="button" class="q-btn" aria-label="Message" data-modal="messages"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg></button><div>Message</div></div><div class="q-item"><div class="q-btn" data-modal="call"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M6 3h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4c-9 2-17-6-15-15z"/></svg></div><div>Call</div></div></div>
 
 <h4 class="section">Today</h4>
 <div class="status"><span><i class="dot g"></i>Harbor Street</span><span><i class="dot a"></i>North Ridge</span><span><i class="dot r"></i>Downtown lab</span><span><i class="dot g"></i>Video visits</span></div>
@@ -83,9 +82,10 @@
   </div>
 </div>
 
+<h2></h2>
 <h2 class="section">Meet some of us</h2>
 <p class="pale">Green ring: seeing new patients this week. Red ring: waitlist.</p>
-<div class="people"><div class="person"><a href="providers.html?p=p1001"><img class="ring g" src="img/p1001.svg"></a><b>Dr. Castellan</b><div class="hint">Family</div><button type="button" class="ib" data-modal="provider"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M12 8v8M8 12h8"/></svg></button></div><div class="person"><a href="providers.html?p=p1002"><img class="ring r" src="img/p1002.svg"></a><b>Dr. Wren</b><div class="hint">Internal</div><button type="button" class="ib" data-modal="provider"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M12 8v8M8 12h8"/></svg></button></div><div class="person"><a href="providers.html?p=p1004"><img class="ring r" src="img/p1004.svg"></a><b>Dr. Marsh</b><div class="hint">Skin</div><button type="button" class="ib" data-modal="provider"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M12 8v8M8 12h8"/></svg></button></div><div class="person"><a href="providers.html?p=p1005"><img class="ring g" src="img/p1005.svg"></a><b>Dr. Ortiz-Bell</b><div class="hint">Children</div><button type="button" class="ib" data-modal="provider"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M12 8v8M8 12h8"/></svg></button></div></div>
+<div class="people"><div class="person"><a href="providers.html?p=p1001"><img class="ring g" src="img/p1001.svg"></a><b>Dr. Castellan</b><div class="hint">Family</div><button type="button" class="ib" aria-label="More" data-modal="provider"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M12 8v8M8 12h8"/></svg></button></div><div class="person"><a href="providers.html?p=p1002"><img class="ring r" src="img/p1002.svg"></a><b>Dr. Wren</b><div class="hint">Internal</div><button type="button" class="ib" aria-label="More" data-modal="provider"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M12 8v8M8 12h8"/></svg></button></div><div class="person"><a href="providers.html?p=p1004"><img class="ring r" src="img/p1004.svg"></a><b>Dr. Marsh</b><div class="hint">Skin</div><button type="button" class="ib" aria-label="More" data-modal="provider"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M12 8v8M8 12h8"/></svg></button></div><div class="person"><a href="providers.html?p=p1005"><img class="ring g" src="img/p1005.svg"></a><b>Dr. Ortiz-Bell</b><div class="hint">Children</div><button type="button" class="ib" aria-label="More" data-modal="provider"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M12 8v8M8 12h8"/></svg></button></div></div>
 
 <h6 class="section">Info</h6>
 <div class="tiles">

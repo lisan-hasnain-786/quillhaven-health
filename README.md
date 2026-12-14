@@ -14,7 +14,7 @@ Open `index.html` in a browser. There is nothing to install.
 
 ## The booking flow
 
-1. Sign in (fake details already filled in)
+1. Sign in (type any made-up email and password, and any six digits)
 2. Choose a provider
 3. Pick a date and time
 4. Your details and insurance
@@ -25,10 +25,10 @@ Open `index.html` in a browser. There is nothing to install.
 ## Presenter tools
 
 - Safety switch: open `index.html?motion=off` to stop the home page motion, for example if someone watching is sensitive to it.
-- The "Fill this step with sample details" button at the top fills the current step. On the review step you still draw the signature.
 - Add `?step=3` to the address to start partway. 1 is provider, 2 is time, 3 is details, 4 is health, 5 is review.
 - Add `?hold=60` to shorten the held-time limit to 60 seconds. The warning then appears with 30 seconds left. The default is 5 minutes with a 60 second warning.
 - Combine them, for example `book.html?step=2&hold=60`.
+- On the details step, any member ID shaped like ABC-123456 is accepted.
 - A cookie bar appears on every page. A chat bubble on the booking page shows a message after 15 seconds.
 - Press Escape to close any pop-up window.
 - The home page has most of the failures. Start there.
@@ -41,15 +41,15 @@ Open `index.html` in a browser. There is nothing to install.
 
 - **2.2.2 Pause, Stop, Hide:** slides change every 5 seconds for 15 seconds, with no pause control.
 - **1.4.5 Images of Text and 1.1.1 Non-text Content:** flu shot times, late opening and holiday closure exist only inside pictures.
-- **4.1.2 Name, Role, Value:** previous, next and the three dots are each just "button".
+- **2.1.1 Keyboard:** the three dots work only with a mouse.
 - **2.4.4 Link Purpose:** each slide link is an unnamed arrow.
 - **2.5.8 Target Size:** the dots are 9 pixels wide with small gaps.
 
 ### Buttons and pop-up windows
 
-- **4.1.2 Name, Role, Value:** Refill, Results, Pay a bill, Message and Call are each just "button". The visible words are separate text below.
-- **4.1.2 Name, Role, Value:** pop-up windows are not announced as dialogs, and their close button has no name.
-- **2.4.3 Focus Order:** opening a pop-up does not move focus to it. It sits at the very end of the page.
+- **4.1.2 Name, Role, Value:** Pay a bill is just "button".
+- **4.1.2 Name, Role, Value:** pop-up windows are not announced as dialogs, and their close button is called "X".
+- **2.4.3 Focus Order:** opening a pop-up with a button does not move focus to it. It sits at the very end of the page.
 - **3.3.2 Labels or Instructions:** pop-up fields rely on placeholders.
 
 ### Tables
@@ -95,16 +95,36 @@ Open `index.html` in a browser. There is nothing to install.
 - **2.3.3 Animation from Interactions (level AAA):** cards slide up as you scroll, and the system "reduce motion" setting is ignored everywhere.
 - **2.3.1 Three Flashes:** this one passes on purpose. Nothing flashes more than three times a second.
 
+## Focus problems
+
+Start here for a keyboard demo. Press Tab on the home page.
+
+- **2.4.1 Bypass Blocks:** the skip link scrolls the page to the content, but focus stays on the link. The next Tab goes elsewhere.
+- **2.4.3 Focus Order:** after the skip link, Tab jumps down to the first "Read more" link in the footer, then back to the top.
+- **2.1.2 No Keyboard Trap:** the newsletter box in the footer holds Tab. Shift + Tab gets out.
+- **2.4.3 Focus Order:** Tab goes into a hidden off-screen menu, so focus seems to vanish.
+- **2.4.3 Focus Order:** closing a pop-up, opening a common question or choosing an insurer sends focus back to the top.
+- **3.2.1 and 2.4.3:** a survey opens by itself after 45 seconds and pulls focus into it. Escape closes it.
+- **4.1.2 and 2.4.3:** "Book an appointment" is announced as a link but opens a pop-up, and focus stays behind it.
+
+## More common problems
+
+- **4.1.2 and 2.5.3 Label in Name:** header buttons are called "Button 2", "Click here" and "Search" (it opens sign in). The Refill button is called "Submit".
+- **1.1.1 Non-text Content:** the main picture's description is a file name.
+- **2.1.1 Keyboard:** the Call button and the carousel dots cannot be reached with Tab.
+- **1.3.1:** there is an empty heading.
+- **2.4.4 Link Purpose:** the flu shot link says "Click here" and opens a new tab without warning.
+
 ## Header and footer, every page
 
-- **4.1.2 Name, Role, Value:** search, notifications, language, account and menu are each just "button". So are call, email, share, back to top and newsletter.
+- **4.1.2 Name, Role, Value:** search, menu and share are just "button".
 - **2.4.4 Link Purpose:** three footer links say "Read more" and three social links have no name.
 - **4.1.3 Status Messages:** "Link copied" and the newsletter thank-you are silent.
 
 ## Whole site
 
 - **2.4.2 Page Titled:** every page and step is just "Portal".
-- **2.4.1 Bypass Blocks:** there is no main landmark, and the skip link targets an empty spot above the content.
+- **2.4.1 Bypass Blocks:** there is no main landmark, and the skip link does not move focus.
 - **2.4.7 Focus Visible:** no focus outline.
 - **1.1.1 Non-text Content:** logo, portraits and pictures have no text alternative.
 - **2.4.3 Focus Order:** the cookie bar covers the page but sits near the end of the reading order.
@@ -112,7 +132,7 @@ Open `index.html` in a browser. There is nothing to install.
 ## Other pages
 
 - **Services, 1.3.1:** the lab table has no real column headers.
-- **Providers, 4.1.2:** six identical unnamed buttons.
+- **Providers, 2.4.6:** six identical "View" buttons.
 - **Locations, 1.3.1 and 1.1.1:** the table's column titles look like they are at the top but are read last, and the map has no text alternative.
 
 ## Booking: every step
@@ -125,7 +145,7 @@ Open `index.html` in a browser. There is nothing to install.
 
 ## Sign in
 
-- **1.3.1 Info and Relationships and 3.3.2 Labels or Instructions:** email and password rely on placeholders, which vanish once filled. The six code boxes have no labels.
+- **1.3.1 Info and Relationships and 3.3.2 Labels or Instructions:** email and password rely on placeholders, which vanish when you type. The six code boxes have no labels.
 - **1.3.5 Identify Input Purpose:** email has no autocomplete value.
 - **4.1.2 Name, Role, Value:** the password is only visually masked. A screen reader may read it aloud.
 

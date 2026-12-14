@@ -27,7 +27,7 @@ const taken = new Set();
 let holdLeft = 0;
 
 function reset() {
-  state = { email: 'alex.rivers@example.com', pass: 'demo-password', c0: '4', c1: '0', c2: '8', c3: '2', c4: '1', c5: '7', spec: SPECS[0], q: '' };
+  state = { spec: SPECS[0], q: '' };
   month = new Date(today.getFullYear(), today.getMonth(), 1);
   holdLeft = 0;
   taken.clear();
@@ -60,7 +60,7 @@ const nav = (next, label = 'Continue') =>
 
 /* ---------- steps ---------- */
 const VIEWS = [
-  () => `<h1 class="title">Appointment</h1><p>Sign in to continue. Demo details are already filled in.</p>
+  () => `<h1 class="title">Appointment</h1><p>Sign in to continue.</p>
     <div class="narrow">
       <div style="margin-top:16px">${hinted('email', 'Email')}</div>
       <div style="margin-top:12px">${hinted('pass', 'Password', 'class="mask" autocomplete="off"')}</div>
@@ -399,7 +399,7 @@ setTimeout(() => {
 }, 15000);
 $('chat').onclick = () => { $('chat-msg').hidden = !$('chat-msg').hidden; };
 
-// Presenter helper: fill the current step so a demo can move quickly.
+// Fills earlier steps when ?step= is used to jump ahead.
 function fill(n) {
   const s = state;
   if (n === 1) s.doc = 'p1001';
@@ -416,12 +416,6 @@ function fill(n) {
   if (n === 4) Object.assign(s, { reason: 'Cough for two weeks', chest: 'No', meds: 'No', pain: '2' });
   if (n === 5) Object.assign(s, { agree: true, dob2: '03/14/1988' }); // the signature is left for the presenter
 }
-$('sample').onclick = () => {
-  if (step > 5) return;
-  fill(step);
-  render();
-};
-
 // ?step=3 jumps ahead with the earlier steps filled in.
 reset();
 step = Math.min(5, Math.max(0, Number(params.get('step')) || 0));

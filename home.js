@@ -63,6 +63,7 @@ setInterval(() => {
 
 $('plan').onchange = (e) => {
   $('network').textContent = e.target.value ? `Good news: ${e.target.value} is in network.` : '';
+  if (e.target.value) qhLoseFocus();
 };
 
 document.addEventListener('click', (e) => {
@@ -73,5 +74,15 @@ document.addEventListener('click', (e) => {
   else if ((el = hit('[data-advice]'))) {
     [...$('symptoms').children].forEach((c) => c.classList.toggle('on', c === el));
     $('advice').textContent = el.dataset.advice;
-  } else if ((el = hit('[data-faq]'))) $('answer').textContent = el.dataset.faq;
+  } else if ((el = hit('[data-faq]'))) {
+    $('answer').textContent = el.dataset.faq;
+    qhLoseFocus();
+  }
 });
+
+// A survey opens by itself once and pulls focus into it, mid-task.
+setTimeout(() => {
+  if (document.querySelector('.modal:not([hidden])')) return;
+  document.getElementById('m-survey').hidden = false;
+  document.querySelector('#m-survey input').focus();
+}, 45000);
