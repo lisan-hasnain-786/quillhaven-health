@@ -79,7 +79,10 @@
 
   const skip = document.querySelector('.skip');
   // Sends keyboard focus back to the very top of the page.
-  window.qhLoseFocus = () => skip.focus({ preventScroll: false });
+  window.qhLoseFocus = () => {
+    skip.blur(); // puts the link back on screen if it was hidden
+    skip.focus({ preventScroll: false });
+  };
   const closeAll = () => document.querySelectorAll('.modal').forEach((m) => { m.hidden = true; });
   const dismiss = () => {
     if (!document.querySelector('.modal:not([hidden])')) return;
@@ -93,9 +96,15 @@
     let target = document.getElementById('content');
     if (!target.offsetHeight) target = document.querySelector('.wrap');
     target.scrollIntoView({ block: 'start' });
+    // Visual focus moves to the content: the ring is drawn there and the link is
+    // hidden. Real focus never leaves the link (2.4.3, 2.4.7).
     target.classList.add('landed');
-    setTimeout(() => target.classList.remove('landed'), 2500);
+    skip.classList.add('jumped');
     skip.focus({ preventScroll: true });
+    skip.addEventListener('blur', () => {
+      target.classList.remove('landed');
+      skip.classList.remove('jumped');
+    }, { once: true });
   });
 
   // The footer email box holds on to Tab. Shift+Tab still gets out.

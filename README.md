@@ -99,7 +99,7 @@ Open `index.html` in a browser. There is nothing to install.
 
 Start here for a keyboard demo. Press Tab on the home page.
 
-- **2.4.1 Bypass Blocks:** the skip link scrolls the page to the content, but focus stays on the link. The next Tab goes elsewhere.
+- **2.4.1 Bypass Blocks and 2.4.3 Focus Order:** the skip link scrolls to the content and draws a focus ring there, but real focus stays on the hidden link. The next Tab goes to the footer.
 - **2.4.3 Focus Order:** after the skip link, Tab jumps down to the first "Read more" link in the footer, then back to the top.
 - **2.1.2 No Keyboard Trap:** the newsletter box in the footer holds Tab. Shift + Tab gets out.
 - **2.4.3 Focus Order:** Tab goes into a hidden off-screen menu, so focus seems to vanish.
@@ -114,6 +114,7 @@ Start here for a keyboard demo. Press Tab on the home page.
 - **2.1.1 Keyboard:** the Call button and the carousel dots cannot be reached with Tab.
 - **1.3.1:** there is an empty heading.
 - **2.4.4 Link Purpose:** the flu shot link says "Click here" and opens a new tab without warning.
+- **2.4.4 Link Purpose:** five more links on the home page all say "Click here" and go to different places.
 
 ## Header and footer, every page
 

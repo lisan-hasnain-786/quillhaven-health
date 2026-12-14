@@ -8,6 +8,7 @@ a { color: #0b6e69; }
 .demo-strip button { background: none; border: 0; color: #9fe0d9; font: inherit; text-decoration: underline; cursor: pointer; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { position: fixed; left: 8px; top: 8px; z-index: 60; background: #fff; padding: 8px 14px; border: 3px solid #0b6e69; border-radius: 8px; }
+.skip.jumped:focus { left: -999px; }
 .landed { outline: 3px solid #0b6e69; outline-offset: 8px; border-radius: 8px; }
 .drawer { position: absolute; left: -9999px; }
 .top { background: #fff; border-bottom: 1px solid #d5e2e0; }
