@@ -15,6 +15,12 @@ a { color: #0b6e69; }
 .nav { display: flex; gap: 22px; align-items: center; font-size: 14px; }
 .nav a { color: #102a30; text-decoration: none; }
 .nav .icon { line-height: 0; }
+.mi { position: relative; }
+.mb { background: none; border: 0; font: inherit; color: #102a30; cursor: pointer; padding: 4px 0; }
+.subnav { display: none; position: absolute; top: 100%; left: -14px; min-width: 200px; background: #fff; border: 1px solid #d5e2e0; border-radius: 10px; box-shadow: 0 10px 24px rgba(16,42,48,.18); padding: 6px 0; z-index: 30; }
+.subnav a { display: block; padding: 8px 14px; }
+/* opens on Tab, closes by itself once focus moves past the last link */
+.mi:focus-within .subnav, .mi:hover .subnav { display: block; }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 24px 60px; }
 .title { font-size: 30px; font-weight: 600; line-height: 1.2; margin-bottom: 6px; }
 .sub { font-size: 18px; font-weight: 600; margin: 22px 0 8px; }
@@ -172,7 +178,7 @@ table.flip { border-collapse: separate; border-spacing: 0; }
    There is no prefers-reduced-motion support and no pause control, on purpose. Nothing flashes
    more than about once a second. */
 footer a, footer p { color: #5f8583; }                 /* 1.4.3 */
-.home .nav a { color: #a9bcbc; }                       /* 1.4.3 */
+.home .nav a, .home .nav .mb { color: #a9bcbc; }                       /* 1.4.3 */
 .home .nav .ib { color: #c2d1d1; }                     /* 1.4.11 */
 .home .pale, .home .q-item div, .home .person .hint, .home .tile p { color: #9aaeae; }
 .home .hero p b { color: #5fc4ba; }

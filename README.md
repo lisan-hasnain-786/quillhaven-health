@@ -117,6 +117,8 @@ Start here for a keyboard demo. Press Tab on the home page.
 
 ## Header and footer, every page
 
+- **4.1.2 Name, Role, Value:** Services, Providers and Locations are buttons that never say collapsed or expanded.
+- **3.2.1 On Focus:** their submenus open just by tabbing to them, adding links without warning, and close when focus leaves.
 - **4.1.2 Name, Role, Value:** search, menu and share are just "button".
 - **2.4.4 Link Purpose:** three footer links say "Read more" and three social links have no name.
 - **4.1.3 Status Messages:** "Link copied" and the newsletter thank-you are silent.

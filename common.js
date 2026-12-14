@@ -20,10 +20,19 @@
   // Without a label a screen reader only says "button". Some labels are wrong on purpose.
   const btn = (name, attrs, label) => `<button type="button" class="ib" ${label ? `aria-label="${label}"` : ''} ${attrs}>${qhIcon(name)}</button>`;
 
+  // Submenus open when focus or the mouse reaches them. The buttons have no
+  // aria-expanded or aria-controls, on purpose (4.1.2).
+  const menu = (title, links) => `<div class="mi"><button type="button" class="mb">${title} <span aria-hidden="true">▾</span></button><div class="subnav">${
+    links.map(([text, href]) => `<a href="${href}">${text}</a>`).join('')}</div></div>`;
+  const menus =
+    menu('Services', [['All services', 'services.html'], ['Family medicine', 'services.html?s=fm'], ['Dermatology', 'services.html?s=derm'], ['Pediatrics', 'services.html?s=peds']]) +
+    menu('Providers', [['All providers', 'providers.html'], ['Family doctors', 'providers.html?s=fm'], ['Specialists', 'providers.html?s=spec']]) +
+    menu('Locations', [['All locations', 'locations.html'], ['Harbor Street', 'locations.html?c=harbor'], ['North Ridge', 'locations.html?c=ridge']]);
+
   const header = `<div class="top"><div class="bar">
       <a href="index.html"><img src="img/qh-mark.svg" width="236" height="40"></a>
       <div class="nav">
-        <a href="services.html">Services</a><a href="providers.html">Providers</a><a href="locations.html">Locations</a><a href="book.html">Book</a>
+        ${menus}<a href="book.html">Book</a>
         ${btn('search', 'data-modal="search"')}${btn('bell', 'data-modal="notices"', 'Button 2')}${btn('globe', 'data-modal="language"', 'Click here')}${btn('user', 'data-modal="account"', 'Search')}${btn('menu', 'data-modal="menu"')}
       </div>
     </div></div>`;
