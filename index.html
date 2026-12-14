@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quillhaven Health | Patient Portal</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="demo-strip"><span>Demo only. Quillhaven Health is not real. Do not enter real information.</span></div>
+<div class="top"><div class="bar">
+  <a href="index.html"><img src="img/qh-mark.svg" width="236" height="40"></a>
+  <div class="nav">
+    <a href="index.html#care">Services</a>
+    <a href="index.html#places">Locations</a>
+    <a class="icon" href="index.html#messages"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#102a30" stroke-width="1.8"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg></a>
+    <a class="icon" href="book.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#102a30" stroke-width="1.8"><path d="M5 6h14v14H5zM5 10h14M9 4v4M15 4v4"/></svg></a>
+    <a class="icon" href="book.html?account=1"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#102a30" stroke-width="1.8"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-5 15-5 16 0"/></svg></a>
+  </div>
+</div></div>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="title">Care that fits around your week</div>
+      <p>Book an in-person or video visit with a Quillhaven clinician. Most patients are seen within five days.</p>
+      <p style="margin:20px 0"><a class="btn" href="book.html">Book an appointment</a></p>
+      <p>Urgent care wait right now: <b id="wait">25 minutes</b></p>
+    </div>
+    <img src="img/hero.svg" width="420" height="300">
+  </div>
+  <div class="tiles" id="care">
+    <div class="tile"><h4>Family medicine</h4><p>Checkups, long-term conditions and everyday concerns.</p><a href="book.html?s=fm">Learn more</a></div>
+    <div class="tile"><h4>Dermatology</h4><p>Skin checks, rashes, moles and acne.</p><a href="book.html?s=derm">Learn more</a></div>
+    <div class="tile"><h4>Pediatrics</h4><p>Care for newborns through to age 17.</p><a href="book.html?s=peds">Learn more</a></div>
+  </div>
+</div>
+<footer><h2>Quillhaven Health</h2><p>Invented for demonstration. Appointments: (555) 010-0142. 14 Harbor Street, Quillhaven.</p></footer>
+<div class="cookie" id="cookie"><span>We use cookies to keep you signed in and improve this site.</span><div class="btn" id="cookie-ok">Accept</div></div>
+<script>
+document.getElementById('cookie-ok').onclick = () => document.getElementById('cookie').remove();
+setInterval(() => { document.getElementById('wait').textContent = (10 + Math.floor(Math.random() * 40)) + ' minutes'; }, 8000);
+</script>
+</body>
+</html>
