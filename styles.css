@@ -4,8 +4,6 @@
 [hidden] { display: none !important; }
 body { font: 15px/1.55 "Avenir Next", "Segoe UI", sans-serif; color: #102a30; background: #eef4f3; }
 a { color: #0b6e69; }
-.demo-strip { background: #102a30; color: #fff; font-size: 13px; padding: 5px 24px; display: flex; gap: 16px; justify-content: center; }
-.demo-strip button { background: none; border: 0; color: #9fe0d9; font: inherit; text-decoration: underline; cursor: pointer; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { position: fixed; left: 8px; top: 8px; z-index: 60; background: #fff; padding: 8px 14px; border: 3px solid #0b6e69; border-radius: 8px; }
 .skip.jumped:focus { left: -999px; }
@@ -168,7 +166,7 @@ table.flip { border-collapse: separate; border-spacing: 0; }
   .layout, .hero, .tiles, .grid2, .two, .foot { grid-template-columns: 1fr; }
   .quick { grid-template-columns: repeat(3, 1fr); }
   .people { grid-template-columns: 1fr 1fr; }
-  .bar, .nav, .demo-strip { flex-wrap: wrap; }
+  .bar, .nav { flex-wrap: wrap; }
   .steps { grid-template-columns: repeat(3, 1fr); }
   .hero img, .cookie { max-width: 100%; height: auto; }
   .doc { grid-template-columns: 56px 1fr; }

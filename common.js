@@ -38,7 +38,7 @@
     </div></div>`;
 
   const footer = `<footer><div class="foot">
-      <div><h2>Quillhaven Health</h2><p>Invented for demonstration. Not a real healthcare provider.<br>14 Harbor Street, Quillhaven. (555) 010-0142.</p>
+      <div><h2>Quillhaven Health</h2><p>14 Harbor Street, Quillhaven. (555) 010-0142.</p>
         <div class="icons">${btn('phone', 'data-modal="call"', 'Call us')}${btn('mail', 'data-modal="messages"', 'Email')}${btn('share', 'data-say="Link copied"')}${btn('up', 'data-top', 'Back to top')}</div></div>
       <div><h5>More</h5><p><a href="services.html" tabindex="2">Read more</a><br><a href="providers.html">Read more</a><br><a href="locations.html">Read more</a></p>
         <div class="icons">
@@ -46,30 +46,29 @@
           <a href="providers.html?social=2">${icon('M5 5h14v14H5zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z')}</a>
           <a href="locations.html?social=3">${icon('M9 7l8 5-8 5z')}</a>
         </div></div>
-      <div><h6>Stay in the loop</h6><div class="join"><input id="news" placeholder="Email">${btn('go', 'data-say="Thanks, you are on the list (pretend)" data-clear="news"', 'Go')}</div></div>
+      <div><h6>Stay in the loop</h6><div class="join"><input id="news" placeholder="Email">${btn('go', 'data-say="Thanks, you are on the list" data-clear="news"', 'Go')}</div></div>
     </div></footer>
     <div class="cookie" id="cookie"><p><b>We value your privacy</b><br>We use cookies to keep you signed in, measure visits and improve this site.</p><div class="choices"><button type="button" class="btn" id="cookie-ok">Accept</button><button type="button" class="btn ghost" id="cookie-no">Decline</button></div></div>`;
 
   const field = (hint) => `<p><input placeholder="${hint}"></p>`;
   const send = (text, say) => `<p><button type="button" class="btn" data-say="${say}">${text}</button></p>`;
   const MODALS = {
-    survey: ['Quick question', field('How was your visit today?') + send('Send', 'Thank you (pretend)')],
+    survey: ['Quick question', field('How was your visit today?') + send('Send', 'Thank you')],
     book: ['Book an appointment', '<p>Visits are available at Harbor Street, North Ridge and by video.</p><p><a href="book.html">Continue</a></p>'],
     search: ['Search', field('Search Quillhaven') + send('Search', 'No results found')],
     notices: ['Notifications', '<p>Flu shots are walk-in this week.</p><p>Your statement is ready.</p>'],
-    language: ['Language', send('Español', 'Language preference noted (pretend)') + send('Tiếng Việt', 'Language preference noted (pretend)')],
-    account: ['Sign in', field('Email') + field('Member number') + send('Continue', 'Signed in (pretend)')],
+    language: ['Language', send('Español', 'Language preference noted') + send('Tiếng Việt', 'Language preference noted')],
+    account: ['Sign in', field('Email') + field('Member number') + send('Continue', 'Signed in')],
     menu: ['Menu', '<p><a href="index.html">Home</a></p><p><a href="services.html">Services</a></p><p><a href="providers.html">Providers</a></p><p><a href="locations.html">Locations</a></p><p><a href="book.html">Book</a></p>'],
-    call: ['Call us', '<p>Appointments: (555) 010-0142</p>' + send('Request a call back', 'We will call you (pretend)')],
-    messages: ['Send a message', field('Subject') + '<p><textarea rows="3" placeholder="Message"></textarea></p>' + send('Send', 'Message sent (pretend)')],
-    refill: ['Request a refill', field('Medicine name') + field('Pharmacy') + send('Send request', 'Refill requested (pretend)')],
-    bill: ['Pay a bill', '<p>Balance due: <b>$25.00</b></p>' + field('Statement number') + send('Look up', 'Statement found (pretend). No payment is taken on this demo.')],
-    results: ['Test results', '<p>Blood panel, Dec 2</p><p><span class="green"></span> Ready to view</p>' + send('View', 'Results are not available in this demo')],
+    call: ['Call us', '<p>Appointments: (555) 010-0142</p>' + send('Request a call back', 'We will call you')],
+    messages: ['Send a message', field('Subject') + '<p><textarea rows="3" placeholder="Message"></textarea></p>' + send('Send', 'Message sent')],
+    refill: ['Request a refill', field('Medicine name') + field('Pharmacy') + send('Send request', 'Refill requested')],
+    bill: ['Pay a bill', '<p>Balance due: <b>$25.00</b></p>' + field('Statement number') + send('Look up', 'Statement found.')],
+    results: ['Test results', '<p>Blood panel, Dec 2</p><p><span class="green"></span> Ready to view</p>' + send('View', 'Results are not available right now')],
     provider: ['About this provider', '<p>Accepting visits at Harbor Street and North Ridge.</p><p><a href="book.html">Book</a></p>'],
   };
 
-  const strip = document.querySelector('.demo-strip');
-  strip.insertAdjacentHTML('afterend', header);
+  document.querySelector('.skip').insertAdjacentHTML('afterend', header);
   // Hidden off screen but still in the Tab order: focus seems to vanish.
   document.querySelector('.top').insertAdjacentHTML('afterend', '<div class="drawer"><a href="index.html">Home</a><a href="services.html">Services</a><a href="providers.html">Providers</a><a href="locations.html">Locations</a></div>');
   document.body.insertAdjacentHTML('beforeend', footer);

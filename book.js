@@ -132,7 +132,7 @@ const VIEWS = [
         <div>${rows.map((r) => `<div><a href="#" data-go="${r[2]}">Edit</a></div>`).join('')}</div>
       </div>
       <div class="sub">Consent to treat</div>
-      <div class="legal">I consent to examination and routine treatment by Quillhaven Health clinicians. I understand that no result is guaranteed. I agree that my insurer may be billed and that I am responsible for any amount it does not pay. Visits cancelled with less than 24 hours notice may be charged $35. This text is invented for a demonstration and is not a real agreement.</div>
+      <div class="legal">I consent to examination and routine treatment by Quillhaven Health clinicians. I understand that no result is guaranteed. I agree that my insurer may be billed and that I am responsible for any amount it does not pay. Visits cancelled with less than 24 hours notice may be charged $35.</div>
       ${check('agree', 'I have read and agree')}<div class="err" data-err="agree"></div>
       <div class="lab" style="margin-top:16px">Confirm your date of birth (MM/DD/YYYY)</div>
       <div class="narrow">${hinted('dob2', '')}</div>
@@ -302,9 +302,8 @@ function book() {
       <svg aria-hidden="true" width="220" height="46"><rect width="220" height="46" rx="8" fill="#eef4f3"/><text x="110" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#102a30">QH-7K42-19</text></svg>
       <p style="margin:14px 0">Arrive 15 minutes early with your insurance card.</p>
       <div style="display:flex;gap:14px">${['M5 6h14v14H5zM5 10h14M12 12v6M9 15h6', 'M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z', 'M12 4v11M8 11l4 4 4-4M5 20h14'].map((p) => `<div class="btn ghost" data-act="pretend"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="2"><path d="${p}"/></svg></div>`).join('')}</div>
-      <p class="hint" style="margin-top:18px">This is a demo. Nothing was booked, sent or saved.</p>
       <p><a href="index.html">Done</a></p>`;
-    toast('Confirmation sent to your email (pretend)');
+    toast('Confirmation sent to your email');
   }, 2500);
 }
 
@@ -357,7 +356,7 @@ document.addEventListener('click', (e) => {
   } else if ((el = hit('[data-act]'))) {
     const act = el.dataset.act;
     if (act === 'back') go(step - 1);
-    else if (act === 'pretend') toast('Done (pretend)');
+    else if (act === 'pretend') toast('Done');
     else if (valid()) {
       if (act === 'book') book();
       // Coming back from an earlier step, or after a timeout, carries on from there.

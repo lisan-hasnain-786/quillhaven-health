@@ -2,6 +2,10 @@
 
 An invented healthcare provider. It looks professional and a sighted mouse user can use it and book an appointment. With a screen reader or keyboard it falls apart. For demos only. Do not copy its code into real projects.
 
+**Invented demo. Quillhaven Health is not a real healthcare provider. Do not enter real information.**
+
+The website itself does not say this, so that it looks realistic during a demo. Tell your audience it is a demo.
+
 All providers, insurers, prices and people are invented. It is not a real healthcare provider. Nothing is sent or saved, and reloading resets everything. Do not type real information into it.
 
 ## Open it
