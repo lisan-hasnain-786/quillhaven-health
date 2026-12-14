@@ -9,38 +9,93 @@
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-<div class="demo-strip"><span>Demo only. Quillhaven Health is not real. Do not enter real information.</span></div>
-<div class="top"><div class="bar">
-  <a href="index.html"><img src="img/qh-mark.svg" width="236" height="40"></a>
-  <div class="nav">
-    <a href="index.html#care">Services</a>
-    <a href="index.html#places">Locations</a>
-    <a class="icon" href="index.html#messages"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#102a30" stroke-width="1.8"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg></a>
-    <a class="icon" href="book.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#102a30" stroke-width="1.8"><path d="M5 6h14v14H5zM5 10h14M9 4v4M15 4v4"/></svg></a>
-    <a class="icon" href="book.html?account=1"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#102a30" stroke-width="1.8"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-5 15-5 16 0"/></svg></a>
-  </div>
-</div></div>
+<div class="demo-strip"><span>Invented demo. Quillhaven Health is not a real healthcare provider. Do not enter real information.</span></div>
 <div class="wrap">
-  <div class="hero">
-    <div>
-      <div class="title">Care that fits around your week</div>
-      <p>Book an in-person or video visit with a Quillhaven clinician. Most patients are seen within five days.</p>
-      <p style="margin:20px 0"><a class="btn" href="book.html">Book an appointment</a></p>
-      <p>Urgent care wait right now: <b id="wait">25 minutes</b></p>
-    </div>
-    <img src="img/hero.svg" width="420" height="300">
+<div id="content"></div>
+<div class="news" id="news-bar">Masks are optional in all clinics.</div>
+<div class="carousel">
+  <div class="track" id="track"><div class="slide"><img src="img/slide-01.svg"><a href="services.html?id=1"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div class="slide"><img src="img/slide-02.svg"><a href="locations.html?id=2"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div class="slide"><img src="img/slide-03.svg"><a href="locations.html?id=3"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+  <button type="button" class="arrow l" data-slide="-1"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="arrow r" data-slide="1"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="dots" id="dots"><button type="button" data-dot="0" class="on"></button><button type="button" data-dot="1"></button><button type="button" data-dot="2"></button></div>
+</div>
+<div class="hero">
+  <div>
+    <h1 class="title">Care that fits around your week</h1>
+    <p>Book an in-person or video visit with a Quillhaven clinician.</p>
+    <p style="margin:18px 0"><a class="btn" href="book.html">Book an appointment</a></p>
+    <p>Appointments open today: <b id="open">7</b></p>
+    <p>Urgent care wait right now: <b id="wait">25 minutes</b></p>
   </div>
-  <div class="tiles" id="care">
-    <div class="tile"><h4>Family medicine</h4><p>Checkups, long-term conditions and everyday concerns.</p><a href="book.html?s=fm">Learn more</a></div>
-    <div class="tile"><h4>Dermatology</h4><p>Skin checks, rashes, moles and acne.</p><a href="book.html?s=derm">Learn more</a></div>
-    <div class="tile"><h4>Pediatrics</h4><p>Care for newborns through to age 17.</p><a href="book.html?s=peds">Learn more</a></div>
+  <img src="img/hero.svg" width="420" height="300">
+</div>
+<div class="quick"><div class="q-item"><button type="button" class="q-btn" data-modal="refill"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M8 3h8v4H8zM7 7h10v14H7zM12 11v6M9 14h6"/></svg></button><div>Refill</div></div><div class="q-item"><button type="button" class="q-btn" data-modal="results"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M9 3v7l-5 9a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-5-9V3M8 3h8"/></svg></button><div>Results</div></div><div class="q-item"><button type="button" class="q-btn" data-modal="bill"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M3 6h18v12H3zM3 10h18"/></svg></button><div>Pay a bill</div></div><div class="q-item"><button type="button" class="q-btn" data-modal="messages"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg></button><div>Message</div></div><div class="q-item"><button type="button" class="q-btn" data-modal="call"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M6 3h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4c-9 2-17-6-15-15z"/></svg></button><div>Call</div></div></div>
+
+<h4 class="section">Today</h4>
+<div class="two">
+  <div class="card">
+    <div class="sub">Live wait times</div>
+    <table>
+      <tr><td><b>Clinic</b></td><td><b>Wait</b></td><td><b>Patients waiting</b></td></tr>
+      <tr><th>Harbor Street</th><td id="w1">25 min</td><th id="n1">6</th></tr>
+      <tr><td>North Ridge</td><th id="w2">10 min</th><td id="n2">2</td></tr>
+      <tr><td>Video visits</td><td id="w3">5 min</td><td id="n3">1</td></tr>
+    </table>
+    <p class="hint">Updates on its own.</p>
+  </div>
+  <div class="card">
+    <div class="sub">Opening hours</div>
+    <table class="heads"><tr><th>Day</th><th>Harbor Street</th><th>North Ridge</th></tr></table>
+    <table>
+      <tr><th>Mon to Fri</th><th>8am to 6pm</th><th>9am to 5pm</th></tr>
+      <tr><td>Saturday</td><td>9am to 1pm</td><td>Closed</td></tr>
+      <tr><td>Sunday</td><td>Closed</td><td>Closed</td></tr>
+    </table>
   </div>
 </div>
-<footer><h2>Quillhaven Health</h2><p>Invented for demonstration. Appointments: (555) 010-0142. 14 Harbor Street, Quillhaven.</p></footer>
-<div class="cookie" id="cookie"><span>We use cookies to keep you signed in and improve this site.</span><div class="btn" id="cookie-ok">Accept</div></div>
-<script>
-document.getElementById('cookie-ok').onclick = () => document.getElementById('cookie').remove();
-setInterval(() => { document.getElementById('wait').textContent = (10 + Math.floor(Math.random() * 40)) + ' minutes'; }, 8000);
-</script>
+
+<div class="card">
+  <div class="sub">What a visit costs</div>
+  <table class="flip" style="--n:4">
+    <tr><th scope="row">Primary care</th><th scope="row">$25</th><th scope="row">$140</th></tr>
+    <tr><th scope="col">Specialist</th><td>$45</td><td>$220</td></tr>
+    <tr><th scope="col">Video visit</th><td>$10</td><td>$85</td></tr>
+    <tr><td>Urgent care</td><td>$60</td><td>$190</td></tr>
+    <tr><th>Visit type</th><th>With insurance</th><th>Self-pay</th></tr>
+  </table>
+</div>
+
+<div class="two">
+  <div class="card">
+    <div class="sub">Do you take my insurance?</div>
+    <select id="plan"><option value="">Choose</option><option>Tidewell Mutual</option><option>Bramblegate Health Plan</option><option>Northlamp Assurance</option></select>
+    <p id="network" class="result"></p>
+  </div>
+  <div class="card">
+    <div class="sub">Where should I go?</div>
+    <p>Pick what is bothering you.</p>
+    <div class="seg" id="symptoms"><div class="opt" data-advice="A video visit is a good start.">Rash</div><div class="opt" data-advice="Book family medicine this week.">Cough</div><div class="opt" data-advice="Call 911 now.">Chest pain</div></div>
+    <p id="advice" class="result"></p>
+  </div>
+</div>
+
+<h2 class="section">Meet some of us</h2>
+<div class="people"><div class="person"><a href="providers.html?p=p1001"><img src="img/p1001.svg"></a><b>Dr. Castellan</b><div class="hint">Family</div><button type="button" class="ib" data-modal="provider"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M12 8v8M8 12h8"/></svg></button></div><div class="person"><a href="providers.html?p=p1002"><img src="img/p1002.svg"></a><b>Dr. Wren</b><div class="hint">Internal</div><button type="button" class="ib" data-modal="provider"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M12 8v8M8 12h8"/></svg></button></div><div class="person"><a href="providers.html?p=p1004"><img src="img/p1004.svg"></a><b>Dr. Marsh</b><div class="hint">Skin</div><button type="button" class="ib" data-modal="provider"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M12 8v8M8 12h8"/></svg></button></div><div class="person"><a href="providers.html?p=p1005"><img src="img/p1005.svg"></a><b>Dr. Ortiz-Bell</b><div class="hint">Children</div><button type="button" class="ib" data-modal="provider"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6e69" stroke-width="1.8"><path d="M12 8v8M8 12h8"/></svg></button></div></div>
+
+<h6 class="section">Info</h6>
+<div class="tiles">
+  <div class="tile"><h3>Family medicine</h3><p>Checkups, long-term conditions and everyday concerns.</p><a href="services.html?s=fm">Learn more</a></div>
+  <div class="tile"><h3>Dermatology</h3><p>Skin checks, rashes, moles and acne.</p><a href="services.html?s=derm">Learn more</a></div>
+  <div class="tile"><h3>Pediatrics</h3><p>Care for newborns through to age 17.</p><a href="services.html?s=peds">Learn more</a></div>
+</div>
+<div class="card">
+  <div class="sub">Common questions</div>
+  <div class="faq" data-faq="Yes. Bring a photo ID and your insurance card.">Do I need ID?<span aria-hidden="true">+</span></div>
+  <div class="faq" data-faq="Cancel at least 24 hours ahead to avoid a $35 charge.">Can I cancel?<span aria-hidden="true">+</span></div>
+  <p id="answer" class="result"></p>
+</div>
+</div>
+<script src="common.js"></script>
+<script src="home.js"></script>
 </body>
 </html>

@@ -314,8 +314,7 @@ document.addEventListener('click', (e) => {
   const hit = (sel) => e.target.closest(sel);
   let el;
   if (!hit('.combo')) document.querySelectorAll('[data-list]').forEach((l) => { l.hidden = true; });
-  if (hit('#cookie-ok')) $('cookie').remove();
-  else if ((el = hit('[data-open]'))) {
+  if ((el = hit('[data-open]'))) {
     const list = document.querySelector(`[data-list="${el.dataset.open}"]`);
     list.hidden = !list.hidden;
   } else if ((el = hit('[data-pick]'))) {

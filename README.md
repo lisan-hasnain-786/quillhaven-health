@@ -1,14 +1,18 @@
-# Quillhaven Health: a deliberately inaccessible patient booking flow
+# Quillhaven Health: a deliberately inaccessible healthcare website
 
-An invented healthcare provider. It looks professional and a sighted mouse user can book an appointment from start to finish. With a screen reader or keyboard it falls apart. For demos only. Do not copy its code into real projects.
+An invented healthcare provider. It looks professional and a sighted mouse user can use it and book an appointment. With a screen reader or keyboard it falls apart. For demos only. Do not copy its code into real projects.
 
-All providers, insurers, prices and people are invented. Nothing is sent or saved, and reloading resets everything. Do not type real information into it.
+All providers, insurers, prices and people are invented. It is not a real healthcare provider. Nothing is sent or saved, and reloading resets everything. Do not type real information into it.
 
 ## Open it
 
-Open `index.html` in a browser. There is nothing to install. The booking flow is `book.html`.
+Open `index.html` in a browser. There is nothing to install.
 
-## The flow
+- `index.html`: home, with most of the failures
+- `services.html`, `providers.html`, `locations.html`: shorter pages
+- `book.html`: the booking flow
+
+## The booking flow
 
 1. Sign in (fake details already filled in)
 2. Choose a provider
@@ -24,23 +28,71 @@ Open `index.html` in a browser. There is nothing to install. The booking flow is
 - Add `?step=3` to the address to start partway. 1 is provider, 2 is time, 3 is details, 4 is health, 5 is review.
 - Add `?hold=60` to shorten the held-time limit to 60 seconds. The warning then appears with 30 seconds left. The default is 5 minutes with a 60 second warning.
 - Combine them, for example `book.html?step=2&hold=60`.
-- A cookie bar and a chat bubble appear, as on real sites. The chat message pops up after 15 seconds.
+- A cookie bar appears on every page. A chat bubble on the booking page shows a message after 15 seconds.
+- Press Escape to close any pop-up window.
+- The home page has most of the failures. Start there.
 - The focus outline is removed on purpose. Turn on the VoiceOver caption panel so your audience can follow.
 - Rehearse once. Wording differs between screen readers and browsers.
+
+## Home page
+
+### Carousel
+
+- **2.2.2 Pause, Stop, Hide:** slides change every 6 seconds with no pause control.
+- **1.4.5 Images of Text and 1.1.1 Non-text Content:** flu shot times, late opening and holiday closure exist only inside pictures.
+- **4.1.2 Name, Role, Value:** previous, next and the three dots are each just "button".
+- **2.4.4 Link Purpose:** each slide link is an unnamed arrow.
+- **2.5.8 Target Size:** the dots are 9 pixels wide with small gaps.
+
+### Buttons and pop-up windows
+
+- **4.1.2 Name, Role, Value:** Refill, Results, Pay a bill, Message and Call are each just "button". The visible words are separate text below.
+- **4.1.2 Name, Role, Value:** pop-up windows are not announced as dialogs, and their close button has no name.
+- **2.4.3 Focus Order:** opening a pop-up does not move focus to it. It sits at the very end of the page.
+- **3.3.2 Labels or Instructions:** pop-up fields rely on placeholders.
+
+### Tables
+
+- **1.3.1 Info and Relationships, live wait times:** column titles are ordinary bold cells, and random values are marked as headers.
+- **1.3.1 Info and Relationships, opening hours:** the column titles are in a separate table, and Monday to Friday times are marked as headers.
+- **1.3.1 Info and Relationships, visit costs:** the column titles look like they are at the top but come last in the code, and the data rows claim to be headers. Move down a column with VoiceOver table commands.
+
+### Status messages that stay silent
+
+- **4.1.3:** the news bar changes every 7 seconds.
+- **4.1.3:** appointments open, urgent care wait and the wait time table change every 8 seconds.
+- **4.1.3:** choosing an insurer shows "in network".
+- **4.1.3:** choosing a symptom shows advice. Choose "Chest pain" to show "Call 911 now" going unheard.
+- **4.1.3:** opening a common question shows the answer far from the question.
+- **4.1.3:** messages such as "Refill requested" appear and vanish.
+
+### Links, headings and controls
+
+- **2.4.4 Link Purpose:** clinician photos are links with no name, and three links say "Learn more".
+- **2.4.6 Headings and Labels and 1.3.1:** headings include "Today" and "Info" at jumping levels. Card titles are not headings.
+- **2.1.1 Keyboard and 4.1.2:** symptom choices and common questions cannot be reached with Tab.
+- **3.3.2 Labels or Instructions:** the insurer list has no label.
+- **1.4.1 Use of Color:** the chosen symptom is shown by colour only.
+
+## Header and footer, every page
+
+- **4.1.2 Name, Role, Value:** search, notifications, language, account and menu are each just "button". So are call, email, share, back to top and newsletter.
+- **2.4.4 Link Purpose:** three footer links say "Read more" and three social links have no name.
+- **4.1.3 Status Messages:** "Link copied" and the newsletter thank-you are silent.
 
 ## Whole site
 
 - **2.4.2 Page Titled:** every page and step is "Quillhaven Health | Patient Portal".
-- **2.4.1 Bypass Blocks:** "Skip to content" goes nowhere useful on the home page, and there is no main landmark.
-- **2.4.4 Link Purpose:** the message, calendar and account icons in the header have no names.
+- **2.4.1 Bypass Blocks:** there is no main landmark, and the skip link targets an empty spot above the content.
 - **2.4.7 Focus Visible:** no focus outline.
 - **1.1.1 Non-text Content:** logo, portraits and pictures have no text alternative.
-- **2.4.3 Focus Order:** the cookie bar covers the page but sits at the very end of the reading order.
+- **2.4.3 Focus Order:** the cookie bar covers the page but sits near the end of the reading order.
 
-## Home
+## Other pages
 
-- **4.1.3 Status Messages:** the urgent care wait time changes every 8 seconds without a word.
-- **2.4.4 Link Purpose:** three links all say "Learn more".
+- **Services, 1.3.1:** the lab table has no real column headers.
+- **Providers, 4.1.2:** six identical unnamed buttons.
+- **Locations, 1.3.1 and 1.1.1:** the table's column titles look like they are at the top but are read last, and the map has no text alternative.
 
 ## Booking: every step
 

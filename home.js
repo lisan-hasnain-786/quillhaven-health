@@ -1,0 +1,40 @@
+// Home page behaviour. Every change here is silent on purpose.
+const $ = (id) => document.getElementById(id);
+const rand = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+
+// Carousel: moves by itself, no pause, unnamed controls.
+let at = 0;
+function show(n) {
+  at = (n + 3) % 3;
+  $('track').style.transform = `translateX(${-100 * at}%)`;
+  [...$('dots').children].forEach((d, i) => d.classList.toggle('on', i === at));
+}
+setInterval(() => show(at + 1), 6000);
+
+// News bar, counters and the wait-time table rewrite themselves.
+const news = ['Flu shots are walk-in this week.', 'North Ridge parking lot closes at 3pm today.', 'Phone lines are busy. Expect a 20 minute hold.', 'Masks are optional in all clinics.'];
+let n = 0;
+setInterval(() => { $('news-bar').textContent = news[n++ % news.length]; }, 7000);
+setInterval(() => {
+  $('open').textContent = rand(1, 9);
+  $('wait').textContent = `${rand(10, 50)} minutes`;
+  [1, 2, 3].forEach((i) => {
+    $(`w${i}`).textContent = `${rand(5, 45)} min`;
+    $(`n${i}`).textContent = rand(0, 9);
+  });
+}, 8000);
+
+$('plan').onchange = (e) => {
+  $('network').textContent = e.target.value ? `Good news: ${e.target.value} is in network.` : '';
+};
+
+document.addEventListener('click', (e) => {
+  const hit = (s) => e.target.closest(s);
+  let el;
+  if ((el = hit('[data-slide]'))) show(at + Number(el.dataset.slide));
+  else if ((el = hit('[data-dot]'))) show(Number(el.dataset.dot));
+  else if ((el = hit('[data-advice]'))) {
+    [...$('symptoms').children].forEach((c) => c.classList.toggle('on', c === el));
+    $('advice').textContent = el.dataset.advice;
+  } else if ((el = hit('[data-faq]'))) $('answer').textContent = el.dataset.faq;
+});

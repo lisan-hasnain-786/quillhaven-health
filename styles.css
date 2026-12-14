@@ -95,7 +95,7 @@ canvas { display: block; border: 1px dashed #9db0b0; border-radius: 8px; backgro
 
 .spin { width: 40px; height: 40px; border: 4px solid #d5e2e0; border-top-color: #0b6e69; border-radius: 50%; animation: turn 1s linear infinite; margin: 60px auto; }
 @keyframes turn { to { transform: rotate(1turn); } }
-.toast { position: fixed; right: 20px; top: 20px; background: #102a30; color: #fff; padding: 12px 18px; border-radius: 10px; z-index: 30; }
+.toast { position: fixed; right: 20px; top: 20px; max-width: 320px; background: #102a30; color: #fff; padding: 12px 18px; border-radius: 10px; z-index: 30; }
 .overlay { position: fixed; inset: 0; background: rgba(16,42,48,.65); z-index: 25; }
 .overlay > div { background: #fff; max-width: 400px; margin: 22vh auto 0; border-radius: 14px; padding: 26px; }
 .cookie { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid #c3d4d2; box-shadow: 0 -6px 18px rgba(16,42,48,.12); padding: 14px 24px; display: flex; gap: 16px; justify-content: center; align-items: center; z-index: 20; font-size: 13.5px; }
@@ -107,11 +107,58 @@ canvas { display: block; border: 1px dashed #9db0b0; border-radius: 8px; backgro
 .hero .title { font-size: 44px; }
 .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
 .tile { background: #fff; border: 1px solid #d5e2e0; border-radius: 14px; padding: 20px; }
-footer { max-width: 1080px; margin: 0 auto; padding: 0 24px 100px; font-size: 13px; color: #6c8284; }
-footer h2 { font-size: 13px; }
+footer { background: #0f3d3e; color: #cfe3e1; font-size: 13px; padding: 28px 24px 110px; }
+.foot { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px; }
+footer h2, footer h5, footer h6 { font-size: 13px; color: #fff; margin-bottom: 6px; }
+footer a { color: #9fe0d9; }
+.icons { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
+.ib { background: none; border: 0; color: inherit; cursor: pointer; line-height: 0; padding: 4px; border-radius: 6px; }
+.ib:hover { background: rgba(127,127,127,.18); }
+.join { display: flex; gap: 6px; }
+
+.modal { position: fixed; inset: 0; background: rgba(16,42,48,.6); z-index: 40; overflow: auto; }
+.modal .box { position: relative; background: #fff; max-width: 400px; margin: 14vh auto 20px; border-radius: 14px; padding: 26px; }
+.modal .box p { margin-top: 10px; }
+.modal .x { position: absolute; top: 8px; right: 12px; background: none; border: 0; font-size: 24px; color: #9db0b0; cursor: pointer; }
+
+.news { background: #fdf0d3; border-radius: 10px; padding: 10px 16px; margin-bottom: 14px; }
+.carousel { position: relative; overflow: hidden; border-radius: 18px; margin-bottom: 30px; }
+.track { display: flex; transition: transform .7s ease; }
+.slide { flex: 0 0 100%; position: relative; }
+.slide img { display: block; width: 100%; height: auto; }
+.slide a { position: absolute; left: 7.5%; bottom: 7%; background: #fff; border-radius: 30px; padding: 2px 16px; line-height: 0; }
+.arrow { position: absolute; top: 40%; background: rgba(255,255,255,.8); border: 0; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; display: grid; place-items: center; }
+.arrow.l { left: 10px; }
+.arrow.r { right: 10px; }
+.dots { position: absolute; right: 18px; bottom: 12px; display: flex; gap: 4px; }
+.dots button { width: 9px; height: 9px; border: 0; border-radius: 50%; background: rgba(255,255,255,.45); cursor: pointer; }
+.dots button.on { background: #fff; }
+
+.quick { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 30px; text-align: center; font-size: 13px; }
+.q-btn { width: 100%; background: #fff; border: 1px solid #d5e2e0; border-radius: 14px; padding: 16px 0 10px; cursor: pointer; }
+.q-item div { margin-top: 4px; }
+.section { margin: 34px 0 12px; font-size: 20px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.card { background: #fff; border: 1px solid #d5e2e0; border-radius: 14px; padding: 20px; margin-top: 16px; min-width: 0; }
+.card .sub { margin-top: 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+td, th { text-align: left; font-weight: 400; padding: 7px 8px 7px 0; border-bottom: 1px solid #e4eeec; width: 33%; }
+.heads th, tr:first-child > td b { font-weight: 700; }
+/* Column titles are last in the code but drawn at the top: looks right, reads wrong. */
+table.flip { border-collapse: separate; border-spacing: 0; }
+.flip td, .flip th { height: 36px; line-height: 35px; padding-top: 0; padding-bottom: 0; font-size: 13px; }
+.flip tr:not(:last-child) > * { transform: translateY(36px); }
+.flip tr:last-child > * { transform: translateY(calc(var(--n) * -36px)); font-weight: 700; }
+.result { font-weight: 600; margin-top: 10px; }
+.people { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 12px; }
+.person { background: #fff; border: 1px solid #d5e2e0; border-radius: 14px; padding: 16px; text-align: center; }
+.person img { width: 76px; height: 76px; border-radius: 50%; display: block; margin: 0 auto 8px; }
+.faq { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #e4eeec; cursor: pointer; }
 
 @media (max-width: 860px) {
-  .layout, .hero, .tiles, .grid2 { grid-template-columns: 1fr; }
+  .layout, .hero, .tiles, .grid2, .two, .foot { grid-template-columns: 1fr; }
+  .quick { grid-template-columns: repeat(3, 1fr); }
+  .people { grid-template-columns: 1fr 1fr; }
   .bar, .nav, .demo-strip { flex-wrap: wrap; }
   .steps { grid-template-columns: repeat(3, 1fr); }
   .hero img, .cookie { max-width: 100%; height: auto; }
