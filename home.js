@@ -2,12 +2,39 @@
 const $ = (id) => document.getElementById(id);
 const rand = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 
-// Carousel: unnamed controls. It only moves when one is pressed.
+// Carousel: moves by itself, no pause, unnamed controls.
 let at = 0;
 function show(n) {
   at = (n + 3) % 3;
   $('track').style.transform = `translateX(${-100 * at}%)`;
   [...$('dots').children].forEach((d, i) => d.classList.toggle('on', i === at));
+}
+// No reduced-motion check anywhere; ?motion=off is only for the presenter.
+const still = new URLSearchParams(location.search).get('motion') === 'off';
+document.documentElement.classList.toggle('still', still);
+if (!still) {
+  const slides = setInterval(() => show(at + 1), 5000);
+
+  // Headline word swaps itself, with no pause.
+  const words = ['week', 'family', 'budget', 'schedule'];
+  let w = 0;
+  const swap = setInterval(() => { $('word').textContent = words[++w % words.length]; }, 2400);
+
+  // Movement ends after 15 seconds: still too long to pass 2.2.2, but not tiring.
+  setTimeout(() => {
+    clearInterval(slides);
+    clearInterval(swap);
+    document.documentElement.classList.add('still');
+  }, 15000);
+
+  // Cards slide up into view as you scroll.
+  const seen = new IntersectionObserver((list) => list.forEach((x) => {
+    if (x.isIntersecting) x.target.classList.add('in');
+  }), { threshold: 0.15 });
+  document.querySelectorAll('.card, .tile, .person, .q-item').forEach((el) => {
+    el.classList.add('reveal');
+    seen.observe(el);
+  });
 }
 
 // Wait times are coloured by how busy they are, with nothing else to say so.
