@@ -30,7 +30,7 @@
     menu('Locations', [['All locations', 'locations.html'], ['Harbor Street', 'locations.html?c=harbor'], ['North Ridge', 'locations.html?c=ridge']]);
 
   const header = `<div class="top"><div class="bar">
-      <a href="index.html"><img src="img/qh-mark.svg" width="236" height="40"></a>
+      <a href="index.html"><img src="img/qh-mark.svg" width="236" height="40" alt="qh-mark.svg"></a>
       <div class="nav">
         ${menus}<a href="book.html">Book</a>
         ${btn('search', 'data-modal="search"')}${btn('bell', 'data-modal="notices"', 'Button 2')}${btn('globe', 'data-modal="language"', 'Click here')}${btn('user', 'data-modal="account"', 'Search')}${btn('menu', 'data-modal="menu"')}

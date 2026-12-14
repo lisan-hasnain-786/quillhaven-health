@@ -95,6 +95,13 @@ Open `index.html` in a browser. There is nothing to install.
 - **2.3.3 Animation from Interactions (level AAA):** cards slide up as you scroll, and the system "reduce motion" setting is ignored everywhere.
 - **2.3.1 Three Flashes:** this one passes on purpose. Nothing flashes more than three times a second.
 
+## Images
+
+- **1.1.1 Non-text Content, no alt text:** the emergency signs graphic (no alt attribute) and the step-free entrance map (empty alt).
+- **1.1.1, alt text is the file name:** the logo, the main picture, the first slide, the clinician photos and the holiday closures graphic.
+- **1.1.1, meaningless alt text:** the blood test instructions say "graphic" and the second slide says "banner".
+- **1.4.5 Images of Text:** all of those notices exist only as pictures.
+
 ## Focus order and visibility on the home page
 
 - **2.4.3 Focus Order:** the five quick actions and the four clinician cards are shown in a different order from the Tab order, so the focus ring jumps around.
@@ -136,7 +143,6 @@ Start here for a keyboard demo. Press Tab on the home page.
 - **2.4.2 Page Titled:** every page and step is just "Portal".
 - **2.4.1 Bypass Blocks:** there is no main landmark, and the skip link does not move focus.
 - **2.4.7 Focus Visible:** no focus outline on the other pages.
-- **1.1.1 Non-text Content:** logo, portraits and pictures have no text alternative.
 
 ## Other pages
 

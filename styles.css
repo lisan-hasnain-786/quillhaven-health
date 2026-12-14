@@ -248,3 +248,7 @@ div.q-btn { line-height: normal; text-align: center; }
 .home .wrap :focus-visible { outline: 3px solid #0b6e69; outline-offset: 3px; }
 .home .wrap .q-btn:focus-visible, .home .wrap select:focus-visible, .home .wrap .tile a:focus-visible { outline: none; }
 .home footer :focus-visible { outline: 1px dotted #17504f; }
+
+.notes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.notes img { width: 100%; height: auto; display: block; }
+@media (max-width: 860px) { .notes { grid-template-columns: 1fr; } }
