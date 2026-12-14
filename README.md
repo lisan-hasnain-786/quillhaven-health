@@ -103,7 +103,7 @@ Open `index.html` in a browser. There is nothing to install.
 
 ## Whole site
 
-- **2.4.2 Page Titled:** every page and step is "Quillhaven Health | Patient Portal".
+- **2.4.2 Page Titled:** every page and step is just "Portal".
 - **2.4.1 Bypass Blocks:** there is no main landmark, and the skip link targets an empty spot above the content.
 - **2.4.7 Focus Visible:** no focus outline.
 - **1.1.1 Non-text Content:** logo, portraits and pictures have no text alternative.
